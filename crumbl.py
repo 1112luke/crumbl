@@ -30,7 +30,6 @@ class Crumbl:
 
             if "amp;" in cookie_name:
                 self.cookie_names[i] = self.cookie_names[i].replace('amp;', '')
-                self.cookie_image_names[i] = self.cookie_image_names[i].replace("amp;", '')
             elif "&#x27;" in cookie_name:
                 self.cookie_names[i] = self.cookie_names[i].replace("&#x27;", '')
                 self.cookie_image_names[i] = self.cookie_image_names[i].replace("&#x27;", '')
@@ -52,16 +51,6 @@ class Crumbl:
             num_cookies -= 1
             self.mystery_cookie = True
 
-        if "Frosted Strawberry" in self.cookie_names:
-            index = self.cookie_names.index("Frosted Strawberry")
-            self.cookie_names[index] = "Frosted Strawberry ft. Pop-Tart"
-            self.cookie_image_names[index] = "Frosted Strawberry Pop Tarts"
-
-        if "Peaches & Cream" in self.cookie_names:
-            index = self.cookie_names.index("Peaches & Cream")
-            self.cookie_names[index] = "Peaches & Cream"
-            self.cookie_image_names[index] = "Peaches Cream"
-
         if "Strawberry Milk ft." in self.cookie_names:
             index = self.cookie_names.index("Strawberry Milk ft.")
             self.cookie_names[index] = "Strawberry Milk"
@@ -76,21 +65,6 @@ class Crumbl:
             index = self.cookie_names.index("Cookie Butter Lava")
             self.cookie_names[index] = "Biscoff Lava"
             self.cookie_image_names[index] = "Biscoff Lava"
-
-        if "Oatmeal Mallow Sandwich" in self.cookie_names:
-            index = self.cookie_names.index("Oatmeal Mallow Sandwich")
-            self.cookie_names[index] = "Oatmeal Mallow Sandwich"
-            self.cookie_image_names[index] = "Oatmeal Cream Sandwich"
-
-        if "Peanut Butter Munch" in self.cookie_names:
-            index = self.cookie_names.index("Peanut Butter Munch")
-            self.cookie_names[index] = "Peanut Butter Munch"
-            self.cookie_image_names[index] = "Muddy Buddy"
-
-        if "Chocolate Green Mint" in self.cookie_names:
-            index = self.cookie_names.index("Chocolate Green Mint")
-            self.cookie_names[index] = "Chocolate Green Mint ft Andes"
-            self.cookie_image_names[index] = "GreenMint"
 
         if "Chocolate Peanut Butter Puffs" in self.cookie_names:
             print("CHANGING")
@@ -108,7 +82,7 @@ class Crumbl:
             index = self.cookie_names.index("Caramel Pumpkin Cake")
             self.cookie_image_names[index] = "Caramel Pumpkin"
 
-        print("names cleaned and replaced:", self.cookie_names)
+        print("names cleaned:", self.cookie_names)
 
         #  Get images
         self.cookie_image_urls = []
@@ -121,7 +95,7 @@ class Crumbl:
                     print("image url:", img_url)
                     img_url = 'https://' + img_url + img_type
                     # print(img_url)
-                    if self.cookie_image_names[i - 1].replace(' ', '') in img_url:  # Check if the first 5 chars of the cookie name match in the image
+                    if self.cookie_image_names[i - 1].replace(' ', '').split('(')[0] in img_url:  # Check if the first 5 chars of the cookie name match in the image
                         # print("Added")
                         self.cookie_image_urls.append(img_url)
                     continue
@@ -140,10 +114,6 @@ class Crumbl:
 if __name__ == "__main__":
     crumbl = Crumbl()
     crumbl.get_cookies()
-    print()
-    print("Post get_cookies()")
-    print(crumbl.cookie_names)
-    print(crumbl.cookie_image_urls)
     crumbl.save_cookies('resources/crumbl/')
 
 
