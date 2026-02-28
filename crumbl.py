@@ -4,7 +4,7 @@ import copy
 class Crumbl:
 
     def __init__(self):
-        self.cookie_name_str = 'individual-cookie-flavor-'
+        self.cookie_name_str = 'nameWithoutPartner'
         self.image_file_types = ['.jpg', '.png']
         self.cookie_names = None
         self.cookie_image_urls = None
@@ -19,11 +19,13 @@ class Crumbl:
 
         #  Get names
         content_str_broken_for_name = content_str.split(self.cookie_name_str)
-        num_cookies = len(content_str_broken_for_name) - 1
-        self.cookie_names = [content_str_broken_for_name[i][:content_str_broken_for_name[i].find('"')].rstrip() for i in range(1, num_cookies + 1)]
+        num_cookies = len(content_str_broken_for_name)
+
+        self.cookie_names = [content_str_broken_for_name[cookie][3:content_str_broken_for_name[cookie][3:].find('"') + 3].rstrip() for cookie in range(7, num_cookies)]
         self.cookie_image_names = copy.deepcopy(self.cookie_names)
 
         print("names:", self.cookie_names)
+        #
         #  Clean up the cookie names (sometimes they have parenthesis containing ugly byte information/delete "mystery cookie")
         for i, cookie_name in enumerate(self.cookie_names):
             # print("Cleaning:", cookie_name)
@@ -84,9 +86,11 @@ class Crumbl:
 
         print("names cleaned:", self.cookie_names)
 
+        num_cookies = len(self.cookie_names)
+        
         #  Get images
         self.cookie_image_urls = []
-        for i in range(1, num_cookies + 1):
+        for i in range(1, num_cookies):
             for img_type in self.image_file_types:
                 if img_type in content_str_broken_for_name[i]:
                     print()
@@ -99,7 +103,7 @@ class Crumbl:
                         # print("Added")
                         self.cookie_image_urls.append(img_url)
                     continue
-
+        
 
     def save_cookies(self, dir):
         print("urls:", self.cookie_image_urls)
@@ -114,7 +118,7 @@ class Crumbl:
 if __name__ == "__main__":
     crumbl = Crumbl()
     crumbl.get_cookies()
-    crumbl.save_cookies('resources/crumbl/')
+    #crumbl.save_cookies('resources/crumbl/')
 
 
 
